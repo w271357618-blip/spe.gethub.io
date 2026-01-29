@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+
+
+
+
+    <script>
+        function disegna() {
+            var mc = document.getElementById("MyCanvas");
+            var ct = mc.getContext("2d");
+
+
+
+
+            var lc = eval(document.getElementById("lc").value);
+            var hc = eval(document.getElementById("hc").value);
+
+
+
+
+            mc.width = lc;
+            mc.height = hc;
+
+
+
+
+            ct.beginPath();
+            ct.rect(0, 0, lc, hc);
+            ct.strokeStyle = "rgba( 0,0,0,1)"
+            ct.stroke();
+            ct.closePath();
+
+
+
+
+            ct.beginPath();
+            ct.moveTo(lc / 2, 0);
+            ct.lineTo(lc / 2, hc);
+            ct.lineWidth = 1;
+            ct.fillStyle = "rgba( 200,0,0,1)";
+            ct.stroke();
+            ct.closePath();
+
+
+
+
+            ct.beginPath();
+            ct.moveTo(0, hc / 2);
+            ct.lineTo(lc, hc / 2);
+            ct.lineWidth = 1;
+            ct.fillStyle = "rgba( 200,0,0,1)";
+            ct.stroke();
+            ct.closePath();
+
+
+
+
+
+
+        }
+
+
+
+
+        function cerchio() {
+            var mc = document.getElementById("MyCanvas");
+            var ct = mc.getContext("2d");
+
+
+
+
+            var lc = eval(document.getElementById("lc").value);
+            var hc = eval(document.getElementById("hc").value);
+
+
+            var cx = eval(document.getElementById("Cx").value);
+            var cy = eval(document.getElementById("Cy").value);
+            var r = eval(document.getElementById("R").value);
+            var px = eval(document.getElementById("Px").value);
+            var py = eval(document.getElementById("Py").value);
+
+
+
+
+            ct.beginPath();
+            ct.arc(lc / 2 + cx, hc / 2 - cy, r, 2 * Math.PI, false);
+            ct.lineWidth = 1;
+            ct.stroke();
+            ct.closePath();
+
+
+            ct.beginPath();
+            ct.arc(lc / 2 + px, hc / 2 - py, 5, 2 * Math.PI, false);
+            ct.lineWidth = 1;
+            ct.fill();
+            ct.stroke();
+            ct.closePath();
+        }
+
+        function Tangente() {
+            var mc = document.getElementById("MyCanvas");
+            var ct = mc.getContext("2d");
+
+
+
+
+            var lc = eval(document.getElementById("lc").value);
+            var hc = eval(document.getElementById("hc").value);
+
+
+
+
+            var cx = eval(document.getElementById("Cx").value);
+            var cy = eval(document.getElementById("Cy").value);
+            var px = eval(document.getElementById("Px").value);
+            var py = eval(document.getElementById("Py").value);
+            var r = eval(document.getElementById("R").value);
+            var x = px - cx;
+
+
+
+
+
+
+            if (Math.abs(x) != r) {
+                var m1;
+                var m2;
+                var dx = px - cx;
+                var dy = py - cy;
+                var delta = (dx * dx) + (dy * dy) - (r * r);
+                var q1;
+                var q2;
+
+
+                m1 = ((dx * dy) + (r * Math.sqrt(delta))) / ((dx * dx) - (r * r));
+                m2 = ((dx * dy) - (r * Math.sqrt(delta))) / ((dx * dx) - (r * r));
+                q1 = -m1 * px + py;
+                q2 = -m2 * px + py;
+
+
+                var xA = -lc / 2;
+                var yA = m1 * xA + q1;
+                var xB = lc / 2;
+                var yB = m1 * xB + q1;
+
+
+                ct.beginPath();
+                ct.moveTo(lc / 2 + xA, hc / 2 - yA);
+                ct.lineTo(lc / 2 + xB, hc / 2 - yB);
+                ct.lineWidth = 1;
+                ct.fillStyle = "rgba( 200,0,0,1)";
+                ct.stroke();
+                ct.closePath();
+
+
+                var xA1 = -lc / 2;
+                var yA1 = m2 * xA1 + q2;
+                var xB1 = lc / 2;
+                var yB1 = m2 * xB1 + q2;
+
+
+                ct.beginPath();
+                ct.moveTo(lc / 2 + xA1, hc / 2 - yA1);
+                ct.lineTo(lc / 2 + xB1, hc / 2 - yB1);
+                ct.lineWidth = 1;
+                ct.fillStyle = "rgba( 200,0,0,1)";
+                ct.stroke();
+                ct.closePath();
+
+
+            } else {
+
+                ct.beginPath();
+                ct.moveTo(lc / 2 + px, 0);
+                ct.lineTo(lc / 2 + px, hc);
+                ct.lineWidth = 1;
+                ct.fillStyle = "rgba( 200,0,0,1)";
+                ct.stroke();
+                ct.closePath();
+
+
+            }
+
+        }
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+    <canvas id="MyCanvas" width="800" height="600">
+        Il brower non supporta il canvas
+    </canvas>
+    <form>
+        Canvas : larghezza <input type="text" id="lc" value="1600">&nbsp;&nbsp;&nbsp;&nbsp;
+        altezza <input type="text" id="hc" value="800">&nbsp;&nbsp;&nbsp;&nbsp;
+        <br>
+        Cx <input type="text" id="Cx" value="0">&nbsp;&nbsp;&nbsp;&nbsp;
+        Cy <input type="text" id="Cy" value="0">&nbsp;&nbsp;&nbsp;&nbsp;
+        R <input type="text" id="R" value="100">&nbsp;&nbsp;&nbsp;&nbsp;
+        <br>
+        Px <input type="text" id="Px" value="400">&nbsp;&nbsp;&nbsp;&nbsp;
+        Py <input type="text" id="Py" value="200">&nbsp;&nbsp;&nbsp;&nbsp;
+    </form>
+
+
+
+
+    <button id="disegna" onclick="disegna()">Disegna</button>
+    <br>
+    <button id="Cerchio" onclick="cerchio()">Disegna cerchio</button>
+    <br>
+    <button id="Tangente" onclick="Tangente()">Disegna tangente</button>
+
+
+
+
+</body>
+
+
+</html>
